@@ -1,0 +1,2464 @@
+/* ============================================================
+   components.css — Component-specific styles
+   Website Undangan Rimba Kalimantan
+   ============================================================ */
+
+/* ============================================================
+   Intro Overlay — Animasi Pembuka Bertema Rimba Kalimantan
+   Requirements: 1.1, 1.4
+   ============================================================ */
+
+/**
+ * Overlay layar penuh yang menutupi seluruh viewport saat website
+ * pertama kali dibuka. Menggunakan z-index tinggi agar berada di atas
+ * semua konten lain.
+ */
+.intro-overlay {
+  position: fixed;
+  inset: 0;                          /* top: 0; right: 0; bottom: 0; left: 0 */
+  z-index: var(--z-intro);           /* 900 — di atas semua konten */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  /* Transisi untuk fade-out (class .fade-out ditambahkan oleh intro.js) */
+  transition: opacity var(--transition-slow) ease;  /* 600ms */
+  opacity: 1;
+}
+
+/**
+ * State fade-out: dipicu oleh intro.js setelah minDuration tercapai.
+ * CSS animation fadeOut dari animations.css menangani keyframe,
+ * sedangkan transition di atas menangani transitionend event.
+ */
+.intro-overlay.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   Intro Background — Latar Hutan Kalimantan
+   ============================================================ */
+
+/**
+ * Layer background dengan gradient hutan Kalimantan.
+ * Menggunakan gambar bg-forest.jpg sebagai background utama
+ * dengan overlay gradient untuk kedalaman visual.
+ */
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  /* Gambar hutan sebagai background */
+  background-image: url('../assets/images/bg-forest.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  /* Overlay gradient untuk memperkuat nuansa hutan gelap */
+  background-color: var(--color-forest-darker);
+}
+
+/* Overlay gradient di atas gambar untuk kedalaman */
+.intro-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(13, 43, 31, 0.75) 0%,       /* forest-darker */
+    rgba(27, 67, 50, 0.55) 50%,       /* forest-dark */
+    rgba(45, 106, 79, 0.65) 100%      /* forest-mid */
+  );
+}
+
+/* ============================================================
+   Intro Leaves Container — Dekorasi Dedaunan
+   ============================================================ */
+
+/**
+ * Container untuk elemen dekorasi daun di sekitar konten intro.
+ * Daun-daun ini bersifat dekoratif dan tidak interaktif.
+ */
+.intro-leaves-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Daun dekoratif kiri atas */
+.intro-leaves-container::before {
+  content: '🌿';
+  position: absolute;
+  top: 5%;
+  left: 3%;
+  font-size: 4rem;
+  opacity: 0.25;
+  transform: rotate(-20deg);
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Daun dekoratif kanan bawah */
+.intro-leaves-container::after {
+  content: '🌿';
+  position: absolute;
+  bottom: 8%;
+  right: 4%;
+  font-size: 3.5rem;
+  opacity: 0.2;
+  transform: rotate(15deg) scaleX(-1);
+  animation: float 5s ease-in-out 1s infinite;
+}
+
+/* ============================================================
+   Intro Content — Konten Tengah
+   ============================================================ */
+
+/**
+ * Wrapper konten utama intro (judul, subtitle, loader).
+ * Diposisikan di tengah overlay secara vertikal dan horizontal.
+ */
+.intro-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-8) var(--space-6);
+  max-width: 600px;
+  width: 100%;
+}
+
+/* ============================================================
+   Intro Fauna — Ilustrasi Satwa Kalimantan
+   ============================================================ */
+
+/**
+ * Area dekorasi fauna (orangutan, burung enggang) di atas judul.
+ * Menggunakan pseudo-element sebagai placeholder visual.
+ */
+.intro-fauna {
+  width: 80px;
+  height: 80px;
+  margin-bottom: var(--space-6);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ikon fauna placeholder — akan diganti dengan gambar asli */
+.intro-fauna::before {
+  content: '🦜';
+  font-size: 3.5rem;
+  display: block;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+/* Lingkaran cahaya di belakang fauna */
+.intro-fauna::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: var(--radius-full);
+  background: radial-gradient(
+    circle,
+    rgba(212, 160, 23, 0.15) 0%,
+    transparent 70%
+  );
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   Intro Title — Judul Utama
+   ============================================================ */
+
+/**
+ * Judul "Rimba Kalimantan" — menggunakan font dekoratif Cinzel.
+ * Animasi slideDown dari animations.css diterapkan via class .intro-title.
+ */
+.intro-title {
+  font-family: var(--font-decorative);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-on-dark);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(212, 160, 23, 0.2);
+
+  /* Shimmer effect pada teks judul */
+  background: linear-gradient(
+    90deg,
+    var(--color-text-on-dark) 0%,
+    var(--color-gold-light) 40%,
+    var(--color-text-on-dark) 60%,
+    var(--color-gold-pale) 80%,
+    var(--color-text-on-dark) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation:
+    slideDown 800ms ease 200ms both,
+    shimmer 4s linear 1200ms infinite;
+}
+
+/* ============================================================
+   Intro Subtitle — Teks Pendukung
+   ============================================================ */
+
+/**
+ * Subtitle "Sebuah Undangan Istimewa" — font body, italic.
+ * Animasi fadeIn dari animations.css diterapkan via class .intro-subtitle.
+ */
+.intro-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  font-style: italic;
+  font-weight: var(--font-weight-light);
+  color: var(--color-text-on-dark-muted);
+  letter-spacing: var(--letter-spacing-wide);
+  margin-bottom: var(--space-8);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================================
+   Intro Loader — Indikator Loading
+   ============================================================ */
+
+/**
+ * Tiga titik beranimasi sebagai indikator loading.
+ * Setiap <span> mendapat animasi pulse dengan delay berbeda
+ * (diatur di animations.css).
+ */
+.intro-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.intro-loader span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-gold);
+  opacity: 0.8;
+}
+
+/* Garis dekoratif di atas loader */
+.intro-loader::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-light));
+  margin-right: var(--space-3);
+  opacity: 0.5;
+}
+
+.intro-loader::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-gold-light), transparent);
+  margin-left: var(--space-3);
+  opacity: 0.5;
+}
+
+/* ============================================================
+   Intro — Dekorasi Sudut (Corner Ornaments)
+   ============================================================ */
+
+/**
+ * Ornamen sudut dekoratif menggunakan pseudo-elements pada .intro-content.
+ * Memberikan kesan bingkai bertema alam.
+ */
+.intro-content::before,
+.intro-content::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-color: rgba(212, 160, 23, 0.3);
+  border-style: solid;
+  opacity: 0.6;
+}
+
+/* Sudut kiri atas */
+.intro-content::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+  border-radius: var(--radius-sm) 0 0 0;
+}
+
+/* Sudut kanan bawah */
+.intro-content::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+
+/* ============================================================
+   Intro — Responsive Adjustments
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .intro-title {
+    font-size: var(--font-size-2xl);
+    letter-spacing: var(--letter-spacing-wide);
+  }
+
+  .intro-subtitle {
+    font-size: var(--font-size-base);
+  }
+
+  .intro-fauna {
+    width: 60px;
+    height: 60px;
+  }
+
+  .intro-fauna::before {
+    font-size: 2.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .intro-title {
+    font-size: var(--font-size-4xl);
+  }
+
+  .intro-subtitle {
+    font-size: var(--font-size-lg);
+  }
+
+  .intro-fauna {
+    width: 100px;
+    height: 100px;
+  }
+
+  .intro-fauna::before {
+    font-size: 4.5rem;
+  }
+}
+
+/* ============================================================
+   Intro — Reduced Motion Overrides
+   (Tambahan untuk prefers-reduced-motion di animations.css)
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-title {
+    /* Hapus shimmer animation, gunakan warna solid */
+    background: none;
+    -webkit-text-fill-color: var(--color-text-on-dark);
+    color: var(--color-text-on-dark);
+    animation: none;
+    opacity: 1;
+  }
+
+  .intro-fauna::before,
+  .intro-leaves-container::before,
+  .intro-leaves-container::after {
+    animation: none;
+  }
+
+  .intro-fauna::after {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Section Informasi Acara — Event Info Section
+   Requirements: 2.1, 2.2, 2.3, 2.4, 2.5
+   ============================================================ */
+
+/**
+ * Section wrapper dengan latar bertema hutan.
+ * Menggunakan warna surface dengan tekstur hutan halus sebagai background.
+ */
+.section-event-info {
+  background-color: var(--color-surface);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Tekstur hutan halus di background section */
+.section-event-info::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 15% 30%, rgba(27, 67, 50, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 70%, rgba(107, 66, 38, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 0%, rgba(45, 106, 79, 0.05) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Dekorasi daun kiri atas — Elemen_Rimba */
+.section-event-info::after {
+  content: '🌿';
+  position: absolute;
+  top: var(--space-6);
+  left: var(--space-4);
+  font-size: 3rem;
+  opacity: 0.12;
+  transform: rotate(-25deg);
+  pointer-events: none;
+  z-index: 0;
+  line-height: 1;
+}
+
+.section-event-info .container {
+  position: relative;
+  z-index: var(--z-raised);
+}
+
+/* ============================================================
+   Event Card — Kartu Informasi Acara
+   ============================================================ */
+
+/**
+ * Kartu utama yang menampung semua field informasi acara.
+ * Menggunakan border dan shadow bertema hutan.
+ */
+.event-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(27, 67, 50, 0.15);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 4px 20px rgba(27, 67, 50, 0.12),
+    0 1px 4px rgba(0, 0, 0, 0.06);
+  padding: var(--space-8) var(--space-6);
+  max-width: 640px;
+  margin-inline: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dekorasi sudut kiri atas kartu — border emas bertema rimba */
+.event-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 56px;
+  border-top: 3px solid var(--color-gold);
+  border-left: 3px solid var(--color-gold);
+  border-radius: var(--radius-lg) 0 0 0;
+  opacity: 0.6;
+}
+
+/* Dekorasi sudut kanan bawah kartu */
+.event-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 56px;
+  height: 56px;
+  border-bottom: 3px solid var(--color-gold);
+  border-right: 3px solid var(--color-gold);
+  border-radius: 0 0 var(--radius-lg) 0;
+  opacity: 0.6;
+}
+
+/* ============================================================
+   Event Field — Baris Informasi (ikon + label + nilai)
+   ============================================================ */
+
+/**
+ * Setiap baris informasi acara: ikon emoji + label kecil + nilai bold.
+ * Layout: flex row dengan gap, dipisahkan oleh garis tipis.
+ */
+.event-field {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid rgba(27, 67, 50, 0.08);
+}
+
+/* Hapus border pada field terakhir sebelum tombol maps */
+.event-field:last-of-type {
+  border-bottom: none;
+  padding-bottom: var(--space-2);
+}
+
+/* ============================================================
+   Event Field Icon — Ikon Emoji
+   ============================================================ */
+
+/**
+ * Ikon emoji di sisi kiri setiap field.
+ * Ukuran tetap agar label dan nilai sejajar.
+ */
+.event-field-icon {
+  font-size: 1.375rem;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 2rem;
+  text-align: center;
+  margin-top: 2px; /* Sejajarkan dengan label */
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+/* ============================================================
+   Event Field Content — Wrapper Label + Nilai
+   ============================================================ */
+
+.event-field-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 0; /* Cegah overflow teks panjang */
+}
+
+/* ============================================================
+   Event Field Label — Label Kecil Uppercase
+   ============================================================ */
+
+/**
+ * Label kecil di atas nilai, uppercase, warna muted.
+ * Contoh: "TANGGAL", "LOKASI", "DRESSCODE"
+ */
+.event-field-label {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+  color: var(--color-forest-mid);
+  line-height: 1;
+}
+
+/* ============================================================
+   Event Field Value — Nilai Bold
+   ============================================================ */
+
+/**
+ * Nilai informasi acara — bold, warna teks utama.
+ * Contoh: "Sabtu, 20 September 2025", "Ballroom Hotel Borneo"
+ */
+.event-field-value {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-normal);
+  word-break: break-word;
+}
+
+/* ============================================================
+   Event Maps Link — Tombol Google Maps
+   ============================================================ */
+
+/**
+ * Container tombol Google Maps, diposisikan di bawah semua field.
+ * Tombol menggunakan class .btn .btn-maps dari main.css.
+ */
+.event-maps-link {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-6);
+  margin-top: var(--space-2);
+  border-top: 1px solid rgba(27, 67, 50, 0.08);
+}
+
+.event-maps-link .btn-maps {
+  min-width: 200px;
+}
+
+/* ============================================================
+   Dekorasi Elemen_Rimba di Sekitar Kartu
+   ============================================================ */
+
+/**
+ * Dekorasi daun dan alam di sekitar event-card menggunakan
+ * pseudo-elements pada .section-event-info .container.
+ * Memberikan nuansa hutan yang mengelilingi kartu informasi.
+ */
+
+/* Daun dekoratif kanan atas — di luar kartu */
+.section-event-info .section-title::before {
+  content: '🌱';
+  position: absolute;
+  left: calc(50% - 120px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.25rem;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.section-event-info .section-title::after {
+  /* Override section-title::after dari main.css — pertahankan garis emas */
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+  margin: var(--space-3) auto 0;
+  border-radius: var(--radius-full);
+  position: static; /* Reset dari absolute jika ada */
+}
+
+/* ============================================================
+   Hover & Focus States — Interaktivitas Kartu
+   ============================================================ */
+
+/* Efek hover pada setiap field — highlight halus */
+.event-field:hover {
+  background-color: rgba(27, 67, 50, 0.03);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+/* ============================================================
+   Responsive — Event Info Section
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .event-card {
+    padding: var(--space-6) var(--space-4);
+    border-radius: var(--radius-md);
+  }
+
+  .event-field {
+    gap: var(--space-3);
+  }
+
+  .event-field-icon {
+    font-size: 1.25rem;
+    width: 1.75rem;
+  }
+
+  .event-field-value {
+    font-size: var(--font-size-sm);
+  }
+
+  .event-maps-link .btn-maps {
+    min-width: 160px;
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .event-card {
+    padding: var(--space-10) var(--space-8);
+  }
+
+  .event-field {
+    gap: var(--space-5);
+    padding-block: var(--space-5);
+  }
+
+  .event-field-icon {
+    font-size: 1.5rem;
+    width: 2.25rem;
+  }
+
+  .event-field-value {
+    font-size: var(--font-size-md);
+  }
+}
+
+/* ============================================================
+   Reduced Motion — Event Info Section
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .event-field:hover {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Section Countdown — Hitung Mundur Menuju Hari Istimewa
+   Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6
+   ============================================================ */
+
+/**
+ * Section wrapper dengan latar hutan gelap bertema rimba.
+ * Menggunakan warna forest-darker sebagai background utama
+ * dengan overlay gradient untuk kedalaman visual.
+ */
+.section-countdown {
+  background-color: var(--color-forest-darker, #0d2b1f);
+  position: relative;
+  overflow: hidden;
+  color: var(--color-text-on-dark, #f0ede6);
+}
+
+/* Overlay gradient hutan gelap */
+.section-countdown::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(13, 43, 31, 0.85) 0%,
+    rgba(27, 67, 50, 0.70) 50%,
+    rgba(13, 43, 31, 0.90) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Dekorasi daun kanan atas */
+.section-countdown::after {
+  content: '🌿';
+  position: absolute;
+  top: var(--space-4, 1rem);
+  right: var(--space-6, 1.5rem);
+  font-size: 3.5rem;
+  opacity: 0.10;
+  transform: rotate(20deg) scaleX(-1);
+  pointer-events: none;
+  z-index: 0;
+  line-height: 1;
+}
+
+.section-countdown .container {
+  position: relative;
+  z-index: var(--z-raised, 1);
+}
+
+/* Override section-title warna untuk latar gelap */
+.section-countdown .section-title {
+  color: var(--color-text-on-dark, #f0ede6);
+}
+
+/* ============================================================
+   Countdown Wrapper — Container Utama Timer
+   ============================================================ */
+
+/**
+ * Wrapper terpusat yang menampung dekorasi fauna dan timer.
+ * Menggunakan flex column agar fauna, timer, dan pesan expired
+ * tersusun vertikal di tengah.
+ */
+.countdown-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6, 1.5rem);
+  padding: var(--space-8, 2rem) var(--space-4, 1rem);
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+/* ============================================================
+   Countdown Fauna — Dekorasi Satwa Kalimantan (Requirement 3.6)
+   ============================================================ */
+
+/**
+ * Elemen dekorasi fauna di sisi kiri dan kanan timer.
+ * Menggunakan emoji sebagai placeholder visual satwa rimba.
+ */
+.countdown-fauna-left,
+.countdown-fauna-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 3rem;
+  opacity: 0.20;
+  pointer-events: none;
+  line-height: 1;
+  animation: float 4s ease-in-out infinite;
+}
+
+.countdown-fauna-left {
+  left: 0;
+  animation-delay: 0s;
+}
+
+.countdown-fauna-left::before {
+  content: '🦜';
+}
+
+.countdown-fauna-right {
+  right: 0;
+  animation-delay: 1.5s;
+}
+
+.countdown-fauna-right::before {
+  content: '🌺';
+}
+
+/* ============================================================
+   Countdown Timer — Layout Flex 4 Unit
+   ============================================================ */
+
+/**
+ * Container flex untuk 4 unit waktu (hari, jam, menit, detik)
+ * beserta separator titik dua di antara mereka.
+ */
+.countdown-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2, 0.5rem);
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   Countdown Unit — Satu Satuan Waktu (nilai + label)
+   ============================================================ */
+
+/**
+ * Setiap unit menampilkan angka besar di atas dan label kecil di bawah.
+ * Lebar tetap agar semua unit sejajar.
+ */
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1, 0.25rem);
+  min-width: 72px;
+  padding: var(--space-4, 1rem) var(--space-3, 0.75rem);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 160, 23, 0.25);
+  border-radius: var(--radius-md, 8px);
+  backdrop-filter: blur(4px);
+  transition: background-color var(--transition-fast, 150ms) ease,
+              border-color var(--transition-fast, 150ms) ease;
+}
+
+.countdown-unit:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(212, 160, 23, 0.45);
+}
+
+/* ============================================================
+   Countdown Value — Angka Besar Dekoratif
+   ============================================================ */
+
+/**
+ * Angka countdown — menggunakan font dekoratif, warna emas.
+ * Ukuran besar agar mudah dibaca dari jarak jauh.
+ */
+.countdown-value {
+  font-family: var(--font-decorative, 'Cinzel', serif);
+  font-size: var(--font-size-4xl, 2.5rem);
+  font-weight: var(--font-weight-bold, 700);
+  line-height: 1;
+  color: var(--color-gold, #D4A017);
+  text-shadow:
+    0 0 20px rgba(212, 160, 23, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.5);
+  letter-spacing: var(--letter-spacing-tight, -0.02em);
+  /* Cegah layout shift saat angka berubah */
+  font-variant-numeric: tabular-nums;
+  min-width: 2ch;
+  text-align: center;
+}
+
+/* ============================================================
+   Countdown Label — Label Kecil di Bawah Angka
+   ============================================================ */
+
+/**
+ * Label satuan waktu: "Hari", "Jam", "Menit", "Detik".
+ * Uppercase, kecil, warna muted.
+ */
+.countdown-label {
+  font-family: var(--font-body, sans-serif);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-bold, 700);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider, 0.1em);
+  color: rgba(240, 237, 230, 0.65);
+  line-height: 1;
+}
+
+/* ============================================================
+   Countdown Separator — Titik Dua Pemisah
+   ============================================================ */
+
+/**
+ * Titik dua ":" di antara unit waktu.
+ * Berkedip perlahan untuk efek visual yang hidup.
+ */
+.countdown-separator {
+  font-family: var(--font-decorative, 'Cinzel', serif);
+  font-size: var(--font-size-3xl, 2rem);
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--color-gold-light, #e8b84b);
+  opacity: 0.7;
+  line-height: 1;
+  align-self: center;
+  margin-bottom: calc(var(--font-size-xs, 0.75rem) + var(--space-1, 0.25rem));
+  animation: pulse 2s ease-in-out infinite;
+  user-select: none;
+}
+
+/* ============================================================
+   Countdown Expired Message — Pesan Acara Berlangsung
+   ============================================================ */
+
+/**
+ * Pesan yang ditampilkan saat countdown mencapai nol.
+ * Menggantikan timer dengan pesan "Acara Sedang Berlangsung".
+ * Elemen ini memiliki atribut `hidden` secara default di HTML.
+ */
+.countdown-expired-msg {
+  font-family: var(--font-decorative, 'Cinzel', serif);
+  font-size: var(--font-size-xl, 1.25rem);
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--color-gold, #D4A017);
+  text-align: center;
+  letter-spacing: var(--letter-spacing-wide, 0.05em);
+  text-shadow:
+    0 0 30px rgba(212, 160, 23, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.4);
+  padding: var(--space-6, 1.5rem) var(--space-8, 2rem);
+  border: 1px solid rgba(212, 160, 23, 0.35);
+  border-radius: var(--radius-lg, 12px);
+  background: rgba(212, 160, 23, 0.08);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+/* ============================================================
+   Responsive — Countdown Section
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .countdown-unit {
+    min-width: 58px;
+    padding: var(--space-3, 0.75rem) var(--space-2, 0.5rem);
+  }
+
+  .countdown-value {
+    font-size: var(--font-size-3xl, 2rem);
+  }
+
+  .countdown-separator {
+    font-size: var(--font-size-2xl, 1.5rem);
+  }
+
+  .countdown-fauna-left,
+  .countdown-fauna-right {
+    font-size: 2rem;
+    opacity: 0.12;
+  }
+
+  .countdown-expired-msg {
+    font-size: var(--font-size-lg, 1.125rem);
+    padding: var(--space-4, 1rem) var(--space-5, 1.25rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .countdown-unit {
+    min-width: 90px;
+    padding: var(--space-5, 1.25rem) var(--space-4, 1rem);
+  }
+
+  .countdown-value {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .countdown-separator {
+    font-size: var(--font-size-4xl, 2.5rem);
+  }
+
+  .countdown-fauna-left,
+  .countdown-fauna-right {
+    font-size: 4rem;
+  }
+
+  .countdown-expired-msg {
+    font-size: var(--font-size-2xl, 1.5rem);
+  }
+}
+
+/* ============================================================
+   Reduced Motion — Countdown Section
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown-fauna-left,
+  .countdown-fauna-right {
+    animation: none;
+  }
+
+  .countdown-separator {
+    animation: none;
+    opacity: 0.7;
+  }
+
+  .countdown-expired-msg {
+    animation: none;
+  }
+
+  .countdown-unit {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Pop-up Kejutan — Modal Undangan dengan Animasi_Rimba_Dramatis
+   Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8
+   ============================================================ */
+
+/* ============================================================
+   Popup Overlay — Layar Penuh, Tersembunyi secara Default
+   ============================================================ */
+
+/**
+ * Overlay layar penuh yang menutupi seluruh viewport.
+ * Tersembunyi secara default; ditampilkan saat class .active ditambahkan.
+ * Menggunakan aria-hidden untuk aksesibilitas.
+ */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4, 1rem);
+
+  /* Tersembunyi secara default */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  /* Transisi untuk fade-in/out */
+  transition:
+    opacity 400ms ease,
+    visibility 400ms ease;
+}
+
+/**
+ * State aktif: popup terlihat dan dapat diinteraksi.
+ */
+.popup-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ============================================================
+   Popup Backdrop — Area Gelap di Belakang Konten
+   ============================================================ */
+
+/**
+ * Backdrop semi-transparan yang menutupi halaman di belakang popup.
+ * Klik pada backdrop menutup popup (dihandle oleh popup.js).
+ */
+.popup-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 20, 12, 0.88);
+  cursor: pointer;
+  z-index: 0;
+}
+
+/* ============================================================
+   Popup Content — Kartu Modal Utama
+   ============================================================ */
+
+/**
+ * Kartu modal yang menampung seluruh konten popup.
+ * Menggunakan gradient forest-dark dengan border emas bertema rimba.
+ * Diposisikan di tengah overlay secara vertikal dan horizontal.
+ */
+.popup-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: var(--radius-xl, 16px);
+
+  /* Gradient background bertema hutan gelap */
+  background: linear-gradient(
+    160deg,
+    #0d2b1f 0%,
+    #1b4332 40%,
+    #0d2b1f 100%
+  );
+
+  /* Border emas bertema rimba */
+  border: 1px solid rgba(212, 160, 23, 0.45);
+  box-shadow:
+    0 0 60px rgba(0, 0, 0, 0.7),
+    0 0 120px rgba(27, 67, 50, 0.4),
+    inset 0 1px 0 rgba(212, 160, 23, 0.2);
+
+  padding: var(--space-8, 2rem) var(--space-6, 1.5rem);
+
+  /* Animasi scale-up saat muncul */
+  transform: scale(0.85);
+  transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.popup-overlay.active .popup-content {
+  transform: scale(1);
+}
+
+/* Dekorasi sudut emas kiri atas */
+.popup-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  border-top: 2px solid rgba(212, 160, 23, 0.6);
+  border-left: 2px solid rgba(212, 160, 23, 0.6);
+  border-radius: var(--radius-xl, 16px) 0 0 0;
+  pointer-events: none;
+}
+
+/* Dekorasi sudut emas kanan bawah */
+.popup-content::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  border-bottom: 2px solid rgba(212, 160, 23, 0.6);
+  border-right: 2px solid rgba(212, 160, 23, 0.6);
+  border-radius: 0 0 var(--radius-xl, 16px) 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   Popup Leaves Animation — Partikel Daun dari Tepi Layar
+   ============================================================ */
+
+/**
+ * Container untuk animasi daun yang meledak dari tepi layar
+ * saat popup muncul (Animasi_Rimba_Dramatis).
+ * Menggunakan pseudo-elements sebagai partikel daun.
+ */
+.popup-leaves-animation {
+  position: absolute;
+  inset: -20px;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* Daun kiri atas */
+.popup-overlay.popup-opening .popup-leaves-animation::before {
+  content: '🍃';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  font-size: 2rem;
+  animation: leafBurstTopLeft 1200ms ease-out forwards;
+}
+
+/* Daun kanan bawah */
+.popup-overlay.popup-opening .popup-leaves-animation::after {
+  content: '🌿';
+  position: absolute;
+  bottom: -10px;
+  right: -10px;
+  font-size: 1.75rem;
+  animation: leafBurstBottomRight 1000ms ease-out forwards;
+}
+
+/* ============================================================
+   Popup Light Rays — Efek Cahaya Hutan
+   ============================================================ */
+
+/**
+ * Efek cahaya hutan yang menembus kanopi saat popup muncul.
+ * Menggunakan gradient radial sebagai simulasi sinar cahaya.
+ */
+.popup-light-rays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.popup-overlay.popup-opening .popup-light-rays::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 180deg at 50% 0%,
+    transparent 0deg,
+    rgba(212, 160, 23, 0.06) 15deg,
+    transparent 30deg,
+    rgba(212, 160, 23, 0.04) 45deg,
+    transparent 60deg,
+    rgba(212, 160, 23, 0.06) 75deg,
+    transparent 90deg
+  );
+  animation: lightRayRotate 1500ms ease-out forwards;
+}
+
+/* ============================================================
+   Popup Body — Area Konten Utama
+   ============================================================ */
+
+/**
+ * Container konten popup yang diisi oleh popup.js melalui render().
+ * Menggunakan padding dan spacing yang konsisten.
+ */
+.popup-body {
+  position: relative;
+  z-index: 3;
+  color: var(--color-text-on-dark, #f0ede6);
+}
+
+/* ============================================================
+   Popup Header — Ornamen + Judul
+   ============================================================ */
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3, 0.75rem);
+  margin-bottom: var(--space-4, 1rem);
+  text-align: center;
+}
+
+.popup-ornament {
+  font-size: 1.5rem;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Popup Title — Judul Acara Dekoratif
+   ============================================================ */
+
+/**
+ * Judul acara — menggunakan font dekoratif, warna emas.
+ * Elemen ini memiliki id="popup-title" untuk aria-labelledby.
+ */
+.popup-title {
+  font-family: var(--font-decorative, 'Cinzel', serif);
+  font-size: var(--font-size-xl, 1.25rem);
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--color-gold, #D4A017);
+  text-align: center;
+  letter-spacing: var(--letter-spacing-wide, 0.05em);
+  text-shadow:
+    0 0 30px rgba(212, 160, 23, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.5);
+  line-height: var(--line-height-tight, 1.25);
+  margin: 0;
+}
+
+/* ============================================================
+   Popup Couple — Nama Pasangan
+   ============================================================ */
+
+/**
+ * Nama pasangan/penyelenggara — ditampilkan di bawah judul acara.
+ * Font dekoratif, ukuran lebih besar, warna krem.
+ */
+.popup-couple {
+  font-family: var(--font-decorative, 'Cinzel', serif);
+  font-size: var(--font-size-2xl, 1.5rem);
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--color-text-on-dark, #f0ede6);
+  text-align: center;
+  letter-spacing: var(--letter-spacing-wider, 0.1em);
+  margin: 0 0 var(--space-6, 1.5rem);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  line-height: var(--line-height-tight, 1.25);
+}
+
+/* Garis pemisah dekoratif di bawah nama pasangan */
+.popup-couple::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-gold, #D4A017),
+    transparent
+  );
+  margin: var(--space-4, 1rem) auto 0;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   Popup Event Details — Grid Detail Acara
+   ============================================================ */
+
+/**
+ * Grid detail acara: tanggal, waktu, lokasi.
+ * Menggunakan flex column untuk layout vertikal yang bersih.
+ */
+.popup-event-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 0.75rem);
+  margin-bottom: var(--space-6, 1.5rem);
+  padding: var(--space-4, 1rem);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(212, 160, 23, 0.15);
+  border-radius: var(--radius-md, 8px);
+}
+
+.popup-detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3, 0.75rem);
+}
+
+.popup-detail-icon {
+  font-size: 1.125rem;
+  flex-shrink: 0;
+  width: 1.5rem;
+  text-align: center;
+  margin-top: 2px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+.popup-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.popup-detail-label {
+  font-family: var(--font-body, sans-serif);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-bold, 700);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider, 0.1em);
+  color: rgba(212, 160, 23, 0.75);
+  line-height: 1;
+}
+
+.popup-detail-value {
+  font-family: var(--font-body, sans-serif);
+  font-size: var(--font-size-base, 1rem);
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--color-text-on-dark, #f0ede6);
+  line-height: var(--line-height-normal, 1.5);
+  word-break: break-word;
+}
+
+/* ============================================================
+   Popup Maps Button — Tombol Google Maps
+   ============================================================ */
+
+/**
+ * Container dan tombol untuk tautan Google Maps.
+ * Menggunakan warna emas bertema rimba.
+ */
+.popup-maps-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.popup-maps-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  padding: var(--space-3, 0.75rem) var(--space-6, 1.5rem);
+  background: linear-gradient(
+    135deg,
+    var(--color-gold, #D4A017) 0%,
+    var(--color-gold-light, #e8b84b) 100%
+  );
+  color: var(--color-forest-darker, #0d2b1f);
+  font-family: var(--font-body, sans-serif);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-bold, 700);
+  text-decoration: none;
+  border-radius: var(--radius-full, 9999px);
+  letter-spacing: var(--letter-spacing-wide, 0.05em);
+  transition:
+    transform var(--transition-fast, 150ms) ease,
+    box-shadow var(--transition-fast, 150ms) ease,
+    filter var(--transition-fast, 150ms) ease;
+  box-shadow:
+    0 4px 16px rgba(212, 160, 23, 0.35),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+  min-height: 44px; /* Touch target minimum */
+}
+
+.popup-maps-btn:hover,
+.popup-maps-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 24px rgba(212, 160, 23, 0.5),
+    0 4px 8px rgba(0, 0, 0, 0.3);
+  filter: brightness(1.05);
+  outline: 2px solid rgba(212, 160, 23, 0.8);
+  outline-offset: 2px;
+}
+
+.popup-maps-btn:active {
+  transform: translateY(0);
+}
+
+/* ============================================================
+   Popup Close Button — Tombol Tutup (Pojok Kanan Atas)
+   ============================================================ */
+
+/**
+ * Tombol tutup yang muncul setelah Animasi_Rimba_Dramatis selesai.
+ * Diposisikan di pojok kanan atas popup-content.
+ * Opacity dikontrol oleh popup.js (0 → 1 setelah animasi).
+ */
+.popup-close {
+  position: absolute;
+  top: var(--space-3, 0.75rem);
+  right: var(--space-3, 0.75rem);
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  border-radius: var(--radius-full, 9999px);
+  color: var(--color-text-on-dark, #f0ede6);
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast, 150ms) ease,
+    border-color var(--transition-fast, 150ms) ease,
+    transform var(--transition-fast, 150ms) ease,
+    opacity var(--transition-normal, 300ms) ease;
+  /* opacity dikontrol oleh popup.js */
+}
+
+.popup-close:hover,
+.popup-close:focus-visible {
+  background: rgba(212, 160, 23, 0.2);
+  border-color: rgba(212, 160, 23, 0.6);
+  transform: scale(1.1);
+  outline: 2px solid rgba(212, 160, 23, 0.6);
+  outline-offset: 2px;
+}
+
+.popup-close:active {
+  transform: scale(0.95);
+}
+
+/* ============================================================
+   Animasi Kemunculan Dramatis (Animasi_Rimba_Dramatis)
+   Durasi: 800ms – 1500ms (Requirement 5.3)
+   ============================================================ */
+
+/**
+ * Keyframe: daun meledak dari sudut kiri atas
+ */
+@keyframes leafBurstTopLeft {
+  0% {
+    opacity: 0;
+    transform: translate(-30px, -30px) rotate(-45deg) scale(0.5);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(80px, 80px) rotate(20deg) scale(1.2);
+  }
+}
+
+/**
+ * Keyframe: daun meledak dari sudut kanan bawah
+ */
+@keyframes leafBurstBottomRight {
+  0% {
+    opacity: 0;
+    transform: translate(30px, 30px) rotate(45deg) scale(0.5);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-80px, -80px) rotate(-20deg) scale(1.2);
+  }
+}
+
+/**
+ * Keyframe: rotasi sinar cahaya hutan
+ */
+@keyframes lightRayRotate {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) rotate(-10deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) rotate(10deg);
+  }
+}
+
+/* ============================================================
+   Exit Animation — Popup Closing (≤ 600ms, Requirement 5.6)
+   ============================================================ */
+
+/**
+ * Animasi keluar saat popup ditutup.
+ * Durasi transisi dikontrol oleh popup.js (setTimeout 600ms).
+ */
+.popup-overlay.popup-closing .popup-content {
+  transform: scale(0.9);
+  opacity: 0;
+  transition:
+    transform 500ms ease-in,
+    opacity 500ms ease-in;
+}
+
+.popup-overlay.popup-closing {
+  opacity: 0;
+  transition:
+    opacity 600ms ease,
+    visibility 600ms ease;
+}
+
+/* ============================================================
+   Fallback — Tanpa CSS Animation (Requirement 5.8)
+   ============================================================ */
+
+/**
+ * Fallback untuk browser yang tidak mendukung CSS animations.
+ * Menggunakan transisi opacity sederhana.
+ */
+@supports not (animation: none 1s) {
+  .popup-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .popup-overlay.active .popup-content {
+    transform: scale(1);
+  }
+
+  .popup-leaves-animation,
+  .popup-light-rays {
+    display: none;
+  }
+}
+
+/* ============================================================
+   Responsive — Popup
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .popup-content {
+    padding: var(--space-6, 1.5rem) var(--space-4, 1rem);
+    max-height: 95vh;
+    border-radius: var(--radius-lg, 12px);
+  }
+
+  .popup-title {
+    font-size: var(--font-size-lg, 1.125rem);
+  }
+
+  .popup-couple {
+    font-size: var(--font-size-xl, 1.25rem);
+  }
+
+  .popup-detail-value {
+    font-size: var(--font-size-sm, 0.875rem);
+  }
+
+  .popup-maps-btn {
+    font-size: var(--font-size-xs, 0.75rem);
+    padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .popup-content {
+    padding: var(--space-10, 2.5rem) var(--space-8, 2rem);
+  }
+
+  .popup-title {
+    font-size: var(--font-size-2xl, 1.5rem);
+  }
+
+  .popup-couple {
+    font-size: var(--font-size-3xl, 2rem);
+  }
+
+  .popup-event-details {
+    gap: var(--space-4, 1rem);
+  }
+}
+
+/* ============================================================
+   Reduced Motion — Popup
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .popup-overlay,
+  .popup-overlay.active,
+  .popup-overlay.popup-closing {
+    transition: opacity 200ms ease, visibility 200ms ease;
+  }
+
+  .popup-content,
+  .popup-overlay.active .popup-content,
+  .popup-overlay.popup-closing .popup-content {
+    transform: scale(1);
+    transition: opacity 200ms ease;
+  }
+
+  .popup-overlay.popup-closing .popup-content {
+    opacity: 0;
+  }
+
+  .popup-leaves-animation,
+  .popup-light-rays {
+    display: none;
+  }
+
+  .popup-maps-btn,
+  .popup-close {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Section Surprise — Kejutan_Trigger Section
+   Requirements: 5.1
+   ============================================================ */
+
+/**
+ * Section wrapper untuk Kejutan_Trigger.
+ * Menggunakan latar hutan dengan dekorasi Elemen_Rimba.
+ */
+.section-surprise {
+  background-color: var(--color-forest-darker, #0d2b1f);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  color: var(--color-text-on-dark, #f0ede6);
+}
+
+/* Overlay gradient hutan */
+.section-surprise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(45, 106, 79, 0.25) 0%,
+    rgba(13, 43, 31, 0.85) 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section-surprise .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Override section-title warna untuk latar gelap */
+.section-surprise .section-title {
+  color: var(--color-text-on-dark, #f0ede6);
+}
+
+/* Teks hint di bawah judul section */
+.surprise-hint {
+  font-family: var(--font-body, sans-serif);
+  font-size: var(--font-size-base, 1rem);
+  font-style: italic;
+  color: rgba(240, 237, 230, 0.65);
+  margin-bottom: var(--space-6, 1.5rem);
+  letter-spacing: var(--letter-spacing-wide, 0.05em);
+}
+
+/* ============================================================
+   Tombol Kejutan_Trigger — btn-kejutan
+   Requirements: 5.1
+   ============================================================ */
+
+/**
+ * Tombol bertema rimba yang terlihat jelas sebagai Kejutan_Trigger.
+ * Menggunakan warna emas dengan efek hover dramatis.
+ */
+.btn-kejutan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3, 0.75rem);
+  padding: var(--space-4, 1rem) var(--space-8, 2rem);
+  background: linear-gradient(
+    135deg,
+    var(--color-gold, #D4A017) 0%,
+    var(--color-gold-light, #e8b84b) 50%,
+    var(--color-gold, #D4A017) 100%
+  );
+  background-size: 200% auto;
+  color: var(--color-forest-darker, #0d2b1f);
+  font-family: var(--font-decorative, 'Cinzel', serif);
+  font-size: var(--font-size-lg, 1.125rem);
+  font-weight: var(--font-weight-bold, 700);
+  letter-spacing: var(--letter-spacing-wide, 0.05em);
+  border: none;
+  border-radius: var(--radius-full, 9999px);
+  cursor: pointer;
+  min-height: 56px; /* Touch target yang nyaman */
+  min-width: 200px;
+  box-shadow:
+    0 4px 20px rgba(212, 160, 23, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition:
+    background-position var(--transition-normal, 300ms) ease,
+    transform var(--transition-fast, 150ms) ease,
+    box-shadow var(--transition-fast, 150ms) ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efek shimmer pada tombol */
+.btn-kejutan::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transition: left 600ms ease;
+}
+
+.btn-kejutan:hover::before,
+.btn-kejutan:focus-visible::before {
+  left: 100%;
+}
+
+.btn-kejutan:hover,
+.btn-kejutan:focus-visible {
+  background-position: right center;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 8px 32px rgba(212, 160, 23, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  outline: 2px solid rgba(212, 160, 23, 0.7);
+  outline-offset: 3px;
+}
+
+.btn-kejutan:active {
+  transform: translateY(-1px) scale(0.99);
+  box-shadow:
+    0 4px 16px rgba(212, 160, 23, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.btn-kejutan-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.btn-kejutan-text {
+  line-height: 1;
+}
+
+/* ============================================================
+   Reduced Motion — Kejutan_Trigger
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-kejutan {
+    transition: none;
+  }
+
+  .btn-kejutan::before {
+    display: none;
+  }
+
+  .btn-kejutan:hover,
+  .btn-kejutan:focus-visible {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   Audio Control — Kontrol Musik Latar
+   Requirements: 4.4, 4.5
+   ============================================================ */
+
+/**
+ * Container kontrol audio — fixed position di pojok kanan bawah.
+ * Posisi dan z-index dasar sudah didefinisikan di responsive.css.
+ * Di sini kita tambahkan transisi visibility untuk hide/show.
+ */
+.audio-control {
+  transition: opacity var(--transition-normal, 300ms) ease;
+}
+
+.audio-control[hidden] {
+  display: none;
+}
+
+/* ============================================================
+   Audio Button — Tombol Bulat Bertema Rimba
+   ============================================================ */
+
+/**
+ * Tombol audio berbentuk lingkaran dengan background forest-dark
+ * dan border emas. Ukuran dan posisi dasar ada di responsive.css.
+ */
+.audio-btn {
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efek ripple saat tombol ditekan */
+.audio-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(212, 160, 23, 0.15);
+  opacity: 0;
+  transition: opacity var(--transition-fast, 150ms) ease;
+}
+
+.audio-btn:active::after {
+  opacity: 1;
+}
+
+/* Focus visible — aksesibilitas keyboard */
+.audio-btn:focus-visible {
+  outline: 2px solid var(--color-gold, #D4A017);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   Audio Button — State Aktif (Sedang Memutar)
+   ============================================================ */
+
+/**
+ * State saat audio sedang diputar (aria-pressed="true").
+ * Background lebih terang dan shadow emas untuk indikasi aktif.
+ */
+.audio-btn[aria-pressed="true"] {
+  background-color: var(--color-forest-mid, #2d6a4f);
+  box-shadow:
+    var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.3)),
+    0 0 16px rgba(212, 160, 23, 0.35);
+  border-color: var(--color-gold-light, #e8b84b);
+}
+
+.audio-btn[aria-pressed="true"]:hover,
+.audio-btn[aria-pressed="true"]:focus-visible {
+  background-color: var(--color-forest-dark, #1b4332);
+  box-shadow:
+    var(--shadow-gold, 0 4px 16px rgba(212, 160, 23, 0.4)),
+    0 0 24px rgba(212, 160, 23, 0.45);
+}
+
+/* ============================================================
+   Audio Icon — Ikon Emoji di Dalam Tombol
+   ============================================================ */
+
+/**
+ * Ikon emoji (🔊/🔇) di dalam tombol audio.
+ * Menggunakan line-height dan display block untuk centering.
+ */
+.audio-icon {
+  display: block;
+  line-height: 1;
+  font-style: normal;
+  user-select: none;
+  /* Transisi halus saat ikon berganti */
+  transition: transform var(--transition-fast, 150ms) ease;
+}
+
+.audio-btn:hover .audio-icon,
+.audio-btn:focus-visible .audio-icon {
+  transform: scale(1.15);
+}
+
+/* ============================================================
+   Reduced Motion — Audio Control
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-control {
+    transition: none;
+  }
+
+  .audio-btn,
+  .audio-btn::after,
+  .audio-icon {
+    transition: none;
+  }
+
+  .audio-btn:hover .audio-icon,
+  .audio-btn:focus-visible .audio-icon {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   Section Galeri Foto — Gallery Section
+   Requirements: 7.1, 7.4
+   ============================================================ */
+
+/**
+ * Section wrapper galeri dengan latar surface bertema rimba.
+ * Tersembunyi secara default (hidden attribute di HTML);
+ * ditampilkan oleh gallery.js jika foto tersedia.
+ */
+.section-gallery {
+  background-color: var(--color-surface, #f5f2eb);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Tekstur hutan halus di background */
+.section-gallery::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(27, 67, 50, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(107, 66, 38, 0.05) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section-gallery .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   Gallery Grid — CSS Grid Layout
+   Requirements: 7.1
+   ============================================================ */
+
+/**
+ * Grid responsif menggunakan auto-fill dan minmax(150px, 1fr)
+ * agar kolom menyesuaikan lebar layar secara otomatis.
+ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3, 0.75rem);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* ============================================================
+   Gallery Item — Wrapper Setiap Foto
+   ============================================================ */
+
+/**
+ * Setiap item galeri: kotak persegi dengan efek hover.
+ * Menggunakan aspect-ratio untuk menjaga proporsi gambar.
+ */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md, 8px);
+  background-color: var(--color-forest-dark, #1b4332);
+  aspect-ratio: 1 / 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: transform var(--transition-fast, 150ms) ease,
+              box-shadow var(--transition-fast, 150ms) ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 8px 24px rgba(27, 67, 50, 0.25),
+    0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================================
+   Gallery Item Button — Tombol Klik untuk Buka Lightbox
+   ============================================================ */
+
+/**
+ * Tombol transparan yang membungkus gambar.
+ * Mengisi seluruh area item galeri.
+ */
+.gallery-item-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Overlay hover dengan ikon zoom */
+.gallery-item-btn::after {
+  content: '🔍';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: rgba(13, 43, 31, 0.5);
+  opacity: 0;
+  transition: opacity var(--transition-fast, 150ms) ease;
+}
+
+.gallery-item:hover .gallery-item-btn::after,
+.gallery-item-btn:focus-visible::after {
+  opacity: 1;
+}
+
+.gallery-item-btn:focus-visible {
+  outline: 3px solid var(--color-gold, #D4A017);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Gallery Image — Foto dalam Grid
+   Requirements: 7.4
+   ============================================================ */
+
+/**
+ * Gambar galeri mengisi seluruh area item dengan object-fit: cover.
+ * Atribut loading="lazy" diterapkan via gallery.js (Requirement 7.4).
+ */
+.gallery-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--transition-normal, 300ms) ease;
+}
+
+.gallery-item:hover .gallery-img {
+  transform: scale(1.05);
+}
+
+/* ============================================================
+   Lightbox Overlay — Tampilan Foto Layar Penuh
+   Requirements: 7.2, 7.3
+   ============================================================ */
+
+/**
+ * Overlay lightbox layar penuh dengan position: fixed.
+ * Tersembunyi secara default (hidden + aria-hidden="true").
+ * Ditampilkan oleh gallery.js saat foto diklik.
+ */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4, 1rem);
+
+  /* Tersembunyi secara default */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  /* Transisi fade-in/out */
+  transition:
+    opacity 300ms ease,
+    visibility 300ms ease;
+}
+
+/* State aktif: lightbox terlihat */
+.lightbox-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ============================================================
+   Lightbox Backdrop — Area Gelap di Belakang Foto
+   ============================================================ */
+
+/**
+ * Backdrop semi-transparan. Klik backdrop menutup lightbox.
+ */
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 15, 10, 0.92);
+  cursor: pointer;
+  z-index: 0;
+}
+
+/* ============================================================
+   Lightbox Content — Container Foto + Tombol
+   ============================================================ */
+
+/**
+ * Container terpusat yang menampung foto dan tombol navigasi.
+ * Menggunakan position: relative agar tombol dapat diposisikan
+ * secara absolut di dalam container ini.
+ */
+.lightbox-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: min(90vw, 1200px);
+  max-height: 90vh;
+  width: 100%;
+}
+
+/* ============================================================
+   Lightbox Image — Foto yang Ditampilkan
+   ============================================================ */
+
+/**
+ * Foto lightbox: ukuran maksimum 90% viewport, object-fit: contain
+ * agar foto tidak terpotong.
+ */
+.lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-md, 8px);
+  box-shadow:
+    0 0 60px rgba(0, 0, 0, 0.7),
+    0 8px 32px rgba(0, 0, 0, 0.5);
+
+  /* Animasi scale-in saat foto berganti */
+  animation: scaleIn 250ms ease both;
+}
+
+/* ============================================================
+   Lightbox Button — Tombol Navigasi & Tutup
+   ============================================================ */
+
+/**
+ * Base style untuk semua tombol lightbox (prev, next, close).
+ * Ukuran minimum 44×44px untuk touch target yang nyaman.
+ */
+.lightbox-btn {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  min-width: 44px;
+  min-height: 44px;
+  background: rgba(13, 43, 31, 0.75);
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  border-radius: var(--radius-full, 9999px);
+  color: var(--color-text-on-dark, #f0ede6);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast, 150ms) ease,
+    border-color var(--transition-fast, 150ms) ease,
+    transform var(--transition-fast, 150ms) ease;
+  backdrop-filter: blur(4px);
+  user-select: none;
+}
+
+.lightbox-btn:hover,
+.lightbox-btn:focus-visible {
+  background: rgba(27, 67, 50, 0.9);
+  border-color: rgba(212, 160, 23, 0.7);
+  transform: scale(1.1);
+  outline: 2px solid rgba(212, 160, 23, 0.6);
+  outline-offset: 2px;
+}
+
+.lightbox-btn:active {
+  transform: scale(0.95);
+}
+
+/* ============================================================
+   Lightbox Prev — Tombol Foto Sebelumnya (Kiri)
+   ============================================================ */
+
+.lightbox-prev {
+  left: var(--space-3, 0.75rem);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-prev:hover,
+.lightbox-prev:focus-visible {
+  transform: translateY(-50%) scale(1.1);
+}
+
+.lightbox-prev:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* ============================================================
+   Lightbox Next — Tombol Foto Berikutnya (Kanan)
+   ============================================================ */
+
+.lightbox-next {
+  right: var(--space-3, 0.75rem);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-next:hover,
+.lightbox-next:focus-visible {
+  transform: translateY(-50%) scale(1.1);
+}
+
+.lightbox-next:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* ============================================================
+   Lightbox Close — Tombol Tutup (Pojok Kanan Atas)
+   ============================================================ */
+
+.lightbox-close {
+  top: var(--space-3, 0.75rem);
+  right: var(--space-3, 0.75rem);
+  font-size: 1.125rem;
+  width: 40px;
+  height: 40px;
+}
+
+/* ============================================================
+   Responsive — Gallery & Lightbox
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: var(--space-2, 0.5rem);
+  }
+
+  .lightbox-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+
+  .lightbox-prev {
+    left: var(--space-2, 0.5rem);
+  }
+
+  .lightbox-next {
+    right: var(--space-2, 0.5rem);
+  }
+
+  .lightbox-close {
+    top: var(--space-2, 0.5rem);
+    right: var(--space-2, 0.5rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--space-4, 1rem);
+  }
+
+  .lightbox-btn {
+    width: 56px;
+    height: 56px;
+    font-size: 1.75rem;
+  }
+
+  .lightbox-prev {
+    left: var(--space-6, 1.5rem);
+  }
+
+  .lightbox-next {
+    right: var(--space-6, 1.5rem);
+  }
+
+  .lightbox-close {
+    top: var(--space-4, 1rem);
+    right: var(--space-4, 1rem);
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+/* ============================================================
+   Reduced Motion — Gallery & Lightbox
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item,
+  .gallery-img,
+  .gallery-item-btn::after,
+  .lightbox-overlay,
+  .lightbox-btn {
+    transition: none;
+    animation: none;
+  }
+
+  .gallery-item:hover {
+    transform: none;
+  }
+
+  .gallery-item:hover .gallery-img {
+    transform: none;
+  }
+
+  .lightbox-img {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Popup Countdown — Timer di dalam Pop-up Kejutan
+   ============================================================ */
+
+.popup-countdown {
+  text-align: center;
+  margin-bottom: var(--space-6, 1.5rem);
+  padding: var(--space-4, 1rem) var(--space-3, 0.75rem);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(212, 160, 23, 0.2);
+  border-radius: var(--radius-md, 8px);
+}
+
+.popup-countdown-label {
+  font-family: var(--font-body, sans-serif);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-bold, 700);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider, 0.15em);
+  color: rgba(212, 160, 23, 0.75);
+  margin-bottom: var(--space-3, 0.75rem);
+}
+
+.popup-countdown-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2, 0.5rem);
+  flex-wrap: wrap;
+}
+
+.popup-countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+  padding: var(--space-2, 0.5rem) var(--space-2, 0.5rem);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 160, 23, 0.2);
+  border-radius: var(--radius-sm, 4px);
+}
+
+.popup-countdown-value {
+  font-family: var(--font-decorative, 'Cinzel', serif);
+  font-size: var(--font-size-2xl, 2rem);
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--color-gold, #D4A017);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 16px rgba(212, 160, 23, 0.4);
+}
+
+.popup-countdown-unit-label {
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.6rem;
+  font-weight: var(--font-weight-bold, 700);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(240, 237, 230, 0.55);
+  margin-top: 2px;
+}
+
+.popup-countdown-sep {
+  font-family: var(--font-decorative, 'Cinzel', serif);
+  font-size: var(--font-size-xl, 1.5rem);
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--color-gold-light, #e8b84b);
+  opacity: 0.6;
+  align-self: flex-start;
+  padding-top: var(--space-2, 0.5rem);
+  user-select: none;
+}
+
+.popup-countdown-expired {
+  font-family: var(--font-decorative, 'Cinzel', serif);
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--color-gold, #D4A017);
+  letter-spacing: var(--letter-spacing-wide, 0.08em);
+}
+
+@media (max-width: 480px) {
+  .popup-countdown-value {
+    font-size: var(--font-size-xl, 1.5rem);
+  }
+  .popup-countdown-unit {
+    min-width: 44px;
+  }
+}

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Undangan digital pernikahan bertema Rimba Kalimantan" />
+  <meta name="theme-color" content="#1B4332" />
+
+  <title>Undangan Pernikahan — Rimba Kalimantan</title>
+
+  <!-- Preload critical assets -->
+  <link rel="preload" href="css/main.css" as="style" />
+  <link rel="preload" href="css/animations.css" as="style" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       SKIP NAVIGATION — Aksesibilitas keyboard (Task 12.1)
+       Memungkinkan pengguna keyboard melewati navigasi ke konten utama
+       ============================================================ -->
+  <a href="#main" class="skip-to-content visually-hidden focusable">
+    Lewati ke konten utama
+  </a>
+
+  <!-- ============================================================
+       OVERLAY INTRO — Animasi Pembuka Bertema Rimba Kalimantan
+       Ditampilkan saat pertama kali website dibuka (Requirement 1.1)
+       ============================================================ -->
+  <div id="intro-overlay" class="intro-overlay" role="presentation" aria-hidden="true">
+    <div class="intro-bg"></div>
+    <div class="intro-leaves-container" aria-hidden="true"></div>
+    <div class="intro-content">
+      <div class="intro-fauna" aria-hidden="true"></div>
+      <h1 class="intro-title">Rimba Kalimantan</h1>
+      <p class="intro-subtitle">Sebuah Undangan Istimewa</p>
+      <div class="intro-loader" aria-label="Memuat undangan...">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       POPUP KEJUTAN — Modal detail undangan (Requirement 5)
+       ============================================================ -->
+  <div
+    id="popup-overlay"
+    class="popup-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="popup-title"
+    aria-hidden="true"
+  >
+    <div class="popup-backdrop" id="popup-backdrop"></div>
+    <div class="popup-content" role="document">
+      <!-- Elemen animasi dramatis -->
+      <div class="popup-leaves-animation" aria-hidden="true"></div>
+      <div class="popup-light-rays" aria-hidden="true"></div>
+
+      <!-- Isi popup -->
+      <div class="popup-body" id="popup-body">
+        <!-- Diisi oleh popup.js melalui render(eventConfig) -->
+      </div>
+
+      <!-- Tombol tutup — muncul setelah animasi selesai -->
+      <button
+        class="popup-close"
+        id="popup-close-btn"
+        aria-label="Tutup undangan"
+        type="button"
+      >✕</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       KONTROL AUDIO — Tombol musik latar (Requirement 4.4)
+       ============================================================ -->
+  <div class="audio-control" id="audio-control" aria-live="polite">
+    <button
+      class="audio-btn"
+      id="audio-toggle-btn"
+      type="button"
+      aria-label="Aktifkan musik latar"
+      aria-pressed="false"
+    >
+      <span class="audio-icon" aria-hidden="true">🔇</span>
+    </button>
+  </div>
+
+  <!-- ============================================================
+       KONTEN UTAMA
+       ============================================================ -->
+  <div id="main-content" class="main-content" aria-hidden="true">
+
+    <!-- Header — langsung tampilkan tombol trigger sebagai CTA utama -->
+    <header class="site-header site-header--with-trigger" role="banner">
+      <div class="header-bg" aria-hidden="true" data-parallax-speed="0.3"></div>
+      <div class="header-leaves" aria-hidden="true" data-parallax-speed="0.5"></div>
+      <div class="container">
+        <p class="header-label">Undangan Pernikahan</p>
+        <h1 class="header-couple-names">
+          <span class="name-groom">Budi Santoso</span>
+          <span class="name-ampersand" aria-hidden="true">&amp;</span>
+          <span class="name-bride">Sari Dewi</span>
+        </h1>
+        <p class="header-tagline">Bersama dalam naungan rimba Kalimantan</p>
+
+        <!-- Trigger langsung di header -->
+        <div class="header-trigger">
+          <p class="surprise-hint">Sentuh untuk membuka undangan</p>
+          <button
+            id="kejutan-trigger"
+            class="btn btn-kejutan kejutan-trigger"
+            type="button"
+            aria-label="Buka undangan — klik untuk melihat detail undangan lengkap"
+            aria-haspopup="dialog"
+            aria-controls="popup-overlay"
+          >
+            <span class="btn-kejutan-icon" aria-hidden="true">🌿</span>
+            <span class="btn-kejutan-text">Buka Undangan</span>
+            <span class="btn-kejutan-icon" aria-hidden="true">🌿</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content area -->
+    <main id="main" role="main">
+
+      <!-- ========================================================
+           SECTION: Informasi Acara (Requirement 2)
+           — Disembunyikan dari halaman utama, tampil di popup saja
+           ======================================================== -->
+      <section
+        id="section-event-info"
+        class="section section-event-info animate-on-scroll"
+        aria-labelledby="event-info-heading"
+        hidden
+      >
+        <div class="section-leaves-decor" aria-hidden="true" data-parallax-speed="0.2"></div>
+        <div class="container">
+          <h2 id="event-info-heading" class="section-title">Detail Acara</h2>
+
+          <div class="event-card">
+            <!-- Nama Acara -->
+            <div class="event-field event-name">
+              <span class="event-field-icon" aria-hidden="true">🌿</span>
+              <div class="event-field-content">
+                <span class="event-field-label">Acara</span>
+                <strong class="event-field-value" id="event-name-display">—</strong>
+              </div>
+            </div>
+
+            <!-- Nama Pasangan -->
+            <div class="event-field event-couple">
+              <span class="event-field-icon" aria-hidden="true">💑</span>
+              <div class="event-field-content">
+                <span class="event-field-label">Penyelenggara</span>
+                <strong class="event-field-value" id="event-couple-display">—</strong>
+              </div>
+            </div>
+
+            <!-- Tanggal -->
+            <div class="event-field event-date">
+              <span class="event-field-icon" aria-hidden="true">📅</span>
+              <div class="event-field-content">
+                <span class="event-field-label">Tanggal</span>
+                <strong class="event-field-value" id="event-date-display">—</strong>
+              </div>
+            </div>
+
+            <!-- Waktu -->
+            <div class="event-field event-time">
+              <span class="event-field-icon" aria-hidden="true">🕙</span>
+              <div class="event-field-content">
+                <span class="event-field-label">Waktu</span>
+                <strong class="event-field-value" id="event-time-display">—</strong>
+              </div>
+            </div>
+
+            <!-- Lokasi -->
+            <div class="event-field event-venue">
+              <span class="event-field-icon" aria-hidden="true">📍</span>
+              <div class="event-field-content">
+                <span class="event-field-label">Lokasi</span>
+                <strong class="event-field-value" id="event-venue-display">—</strong>
+              </div>
+            </div>
+
+            <!-- Dresscode -->
+            <div class="event-field event-dresscode">
+              <span class="event-field-icon" aria-hidden="true">👗</span>
+              <div class="event-field-content">
+                <span class="event-field-label">Dresscode</span>
+                <strong class="event-field-value" id="event-dresscode-display">—</strong>
+              </div>
+            </div>
+
+            <!-- Tautan Google Maps (Requirement 2.2, 2.3) -->
+            <div class="event-maps-link">
+              <a
+                id="event-maps-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-maps"
+                aria-label="Lihat lokasi acara di Google Maps (membuka tab baru)"
+              >
+                <span aria-hidden="true">🗺️</span> Lihat Lokasi di Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION: Countdown Timer (Requirement 3)
+           — Disembunyikan dari halaman utama, tampil di popup saja
+           ======================================================== -->
+      <section
+        id="section-countdown"
+        class="section section-countdown animate-on-scroll"
+        aria-labelledby="countdown-heading"
+        aria-live="polite"
+        aria-atomic="true"
+        hidden
+      >
+        <div class="section-leaves-decor" aria-hidden="true" data-parallax-speed="0.4"></div>
+        <div class="container">
+          <h2 id="countdown-heading" class="section-title">Menuju Hari Istimewa</h2>
+
+          <div class="countdown-wrapper" id="countdown-wrapper">
+            <!-- Dekorasi Elemen_Rimba di sekitar timer (Requirement 3.6) -->
+            <div class="countdown-fauna-left" aria-hidden="true"></div>
+            <div class="countdown-fauna-right" aria-hidden="true"></div>
+
+            <!-- Timer display -->
+            <div class="countdown-timer" id="countdown-timer" role="timer" aria-label="Hitung mundur menuju acara">
+              <div class="countdown-unit">
+                <span class="countdown-value" id="countdown-days">00</span>
+                <span class="countdown-label">Hari</span>
+              </div>
+              <span class="countdown-separator" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-value" id="countdown-hours">00</span>
+                <span class="countdown-label">Jam</span>
+              </div>
+              <span class="countdown-separator" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-value" id="countdown-minutes">00</span>
+                <span class="countdown-label">Menit</span>
+              </div>
+              <span class="countdown-separator" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-value" id="countdown-seconds">00</span>
+                <span class="countdown-label">Detik</span>
+              </div>
+            </div>
+
+            <!-- Pesan saat acara berlangsung (Requirement 3.4) -->
+            <p class="countdown-expired-msg" id="countdown-expired-msg" hidden>
+              🌿 Acara Sedang Berlangsung 🌿
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION: Kejutan Trigger — dipindah ke header
+           ======================================================== -->
+
+      <!-- ========================================================
+           SECTION: Galeri Foto (Requirement 7, opsional)
+           ======================================================== -->
+      <section
+        id="section-gallery"
+        class="section section-gallery animate-on-scroll"
+        aria-labelledby="gallery-heading"
+        hidden
+      >
+        <div class="section-leaves-decor" aria-hidden="true" data-parallax-speed="0.3"></div>
+        <div class="container">
+          <h2 id="gallery-heading" class="section-title">Galeri Foto</h2>
+          <div
+            class="gallery-grid"
+            id="gallery-grid"
+            role="list"
+            aria-label="Galeri foto acara"
+          >
+            <!-- Diisi oleh gallery.js -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-leaves" aria-hidden="true" data-parallax-speed="0.2"></div>
+      <div class="container">
+        <p class="footer-text">Dengan penuh cinta dari Rimba Kalimantan 🌿</p>
+      </div>
+    </footer>
+
+  </div><!-- /#main-content -->
+
+  <!-- ============================================================
+       LIGHTBOX GALERI (Requirement 7.2, 7.3)
+       ============================================================ -->
+  <div
+    id="lightbox-overlay"
+    class="lightbox-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Tampilan foto penuh"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <img
+        class="lightbox-img"
+        id="lightbox-img"
+        src=""
+        alt=""
+        loading="eager"
+      />
+      <button
+        class="lightbox-btn lightbox-prev"
+        id="lightbox-prev"
+        type="button"
+        aria-label="Foto sebelumnya"
+      >&#8249;</button>
+      <button
+        class="lightbox-btn lightbox-next"
+        id="lightbox-next"
+        type="button"
+        aria-label="Foto berikutnya"
+      >&#8250;</button>
+      <button
+        class="lightbox-btn lightbox-close"
+        id="lightbox-close"
+        type="button"
+        aria-label="Tutup lightbox"
+      >✕</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       AUDIO ELEMENT (Requirement 4.4)
+       ============================================================ -->
+  <audio id="bg-audio" loop preload="none" aria-hidden="true">
+    <!-- src diset oleh audio.js dari config -->
+  </audio>
+
+  <!-- ============================================================
+       SCRIPTS — ES Modules
+       ============================================================ -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
